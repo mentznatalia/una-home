@@ -471,3 +471,28 @@
 /* Testimonials: two-card layout + star rating */
 .testi .stars{ color:var(--brass); letter-spacing:3px; font-size:16px; margin-bottom:14px; }
 @media (min-width:901px){ .testi-grid.two{ grid-template-columns:repeat(2,1fr); } }
+
+/* Form privacy acknowledgement */
+.form .consent{ display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.5; text-transform:none; letter-spacing:0; font-weight:400; color:rgba(22,36,29,0.75); margin:0; }
+.form .consent input{ width:auto; margin-top:3px; padding:0; flex-shrink:0; accent-color:var(--green); }
+.form .consent a{ color:var(--green); text-decoration:underline; }
+
+/* Privacy notice page */
+.legal > *{ max-width:760px; }
+.legal h2{ font-size:22px; margin:38px 0 12px; }
+.legal p, .legal li{ font-size:15.5px; color:rgba(22,36,29,0.75); }
+.legal p{ margin:0 0 14px; }
+.legal ul{ margin:0 0 16px; padding-left:20px; }
+.legal li{ margin-bottom:8px; }
+.legal a{ color:var(--green); }
+.legal-meta{ font-size:13px !important; color:rgba(22,36,29,0.5) !important; font-style:italic; }
+
+/* Area pages */
+.chips{ display:flex; flex-wrap:wrap; gap:10px; }
+.chip{ display:inline-block; padding:8px 16px; border:1px solid var(--line); background:var(--stone); font-size:13.5px; color:rgba(22,36,29,0.78); border-radius:2px; text-decoration:none; }
+.chip-link{ color:var(--green); font-weight:600; border-color:var(--brass); }
+.chip-link:hover{ background:var(--brass); color:var(--green-deep); }
+.areas-hub{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+@media (max-width:760px){ .areas-hub{ grid-template-columns:1fr; } }
+.areas-list a{ color:inherit; text-decoration:none; }
+.areas-list a:hover{ color:var(--brass); }
