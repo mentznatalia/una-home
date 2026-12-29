@@ -270,7 +270,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section id="pricing">
+<section id="review">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">In their words</span>
+      <h2>The results, from a recent client.</h2>
+    </div>
+    <!--
+      HOW TO ADD THE PHOTOS (portrait photos fit best)
+      1. Save up to 5 photos in the "assets/reviews/" folder, e.g. end-of-tenancy-1.jpg to end-of-tenancy-5.jpg.
+         Tip: about 900 x 1200 px and under 200 KB each keeps the page fast.
+      2. In each rv-slot below, replace the <div class="slot-placeholder">...</div> with:
+         <img src="assets/reviews/end-of-tenancy-1.jpg" alt="Short description of what the photo shows" loading="lazy">
+         Do this for the big frame (rv-main) AND the matching thumbnail underneath. Photo 1 is the one shown first.
+      3. To reuse this block on another page, copy the whole <section id="review"> and change the text and file names.
+    -->
+    <div class="review-feature reveal">
+      <div class="rv-gallery" data-rv-gallery>
+        <div class="rv-slot rv-main">
+          <div class="slot-placeholder">Add photo:<br>assets/reviews/end-of-tenancy-1.jpg</div>
+        </div>
+        <div class="rv-thumbs">
+          <button type="button" class="rv-thumb active" aria-label="Show photo 1">
+            <div class="rv-slot"><div class="slot-placeholder">Add photo:<br>assets/reviews/end-of-tenancy-1.jpg</div></div>
+          </button>
+          <button type="button" class="rv-thumb" aria-label="Show photo 2">
+            <div class="rv-slot"><div class="slot-placeholder">Add photo:<br>assets/reviews/end-of-tenancy-2.jpg</div></div>
+          </button>
+          <button type="button" class="rv-thumb" aria-label="Show photo 3">
+            <div class="rv-slot"><div class="slot-placeholder">Add photo:<br>assets/reviews/end-of-tenancy-3.jpg</div></div>
+          </button>
+          <button type="button" class="rv-thumb" aria-label="Show photo 4">
+            <div class="rv-slot"><div class="slot-placeholder">Add photo:<br>assets/reviews/end-of-tenancy-4.jpg</div></div>
+          </button>
+          <button type="button" class="rv-thumb" aria-label="Show photo 5">
+            <div class="rv-slot"><div class="slot-placeholder">Add photo:<br>assets/reviews/end-of-tenancy-5.jpg</div></div>
+          </button>
+        </div>
+        <p class="rv-caption">Photos from the clean. Tap a thumbnail to view it larger.</p>
+      </div>
+      <div class="rv-card">
+        <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="rv-quote">
+          <p>"Absolutely fantastic service! She did an outstanding job with my end-of-tenancy cleaning. The property was left spotless, beautifully clean and looking as good as new. Her attention to detail, professionalism and dedication really impressed me. She went above and beyond to make sure everything was thoroughly cleaned, and I couldn’t be happier with the results.</p>
+          <p>If you’re looking for a reliable, hardworking and genuinely excellent end-of-tenancy cleaner in the Croydon area, I would highly recommend her without hesitation. You won’t be disappointed! Thank you so much for the wonderful job!"</p>
+        </blockquote>
+        <cite class="rv-cite">Cynthia A. · Google review</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--stone-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Rates</span>
@@ -294,7 +345,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section id="faq" style="background:var(--stone-dim); border-top:1px solid var(--line);">
+<section id="faq">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Questions</span>
@@ -325,7 +376,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section>
+<section style="background:var(--stone-dim); border-top:1px solid var(--line);">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Also available</span>
@@ -384,6 +435,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <script src="assets/nav.js" defer></script>
 <script src="assets/consent.js" defer></script>
+<script src="assets/gallery.js" defer></script>
 
 </body>
 </html>
