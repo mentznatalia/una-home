@@ -277,45 +277,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>The results, from a recent client.</h2>
     </div>
     <!--
-      HOW TO ADD THE PHOTOS (portrait photos fit best)
-      1. Save up to 5 photos in the "assets/reviews/" folder, e.g. end-of-tenancy-1.jpg to end-of-tenancy-5.jpg.
-         Tip: about 900 x 1200 px and under 200 KB each keeps the page fast.
-      2. In each rv-slot below, replace the <div class="slot-placeholder">...</div> with:
-         <img src="assets/reviews/end-of-tenancy-1.jpg" alt="Short description of what the photo shows" loading="lazy">
-         Do this for the big frame (rv-main) AND the matching thumbnail underneath. Photo 1 is the one shown first.
-      3. To reuse this block on another page, copy the whole <section id="review"> and change the text and file names.
+      TO ADD OR CHANGE PHOTOS: every photo is one <button class="rv-photo"> line below.
+      Save the file in assets/reviews/ and change the file name in src="...". Copy a line to add another photo.
+      To reuse this whole block on another page, copy the <section id="review"> and change the text and file names.
     -->
-    <div class="review-feature reveal">
-      <div class="rv-gallery" data-rv-gallery>
-        <div class="rv-slot rv-main">
-          <img src="assets/reviews/end-of-tenancy-1.jpg" alt="Completed end of tenancy clean, photo 1 of 5" loading="lazy">
-        </div>
-        <div class="rv-thumbs">
-          <button type="button" class="rv-thumb active" aria-label="Show photo 1">
-            <div class="rv-slot"><img src="assets/reviews/end-of-tenancy-1.jpg" alt="Completed end of tenancy clean, photo 1 of 5" loading="lazy"></div>
-          </button>
-          <button type="button" class="rv-thumb" aria-label="Show photo 2">
-            <div class="rv-slot"><img src="assets/reviews/end-of-tenancy-2.jpg" alt="Completed end of tenancy clean, photo 2 of 5" loading="lazy"></div>
-          </button>
-          <button type="button" class="rv-thumb" aria-label="Show photo 3">
-            <div class="rv-slot"><img src="assets/reviews/end-of-tenancy-3.jpg" alt="Completed end of tenancy clean, photo 3 of 5" loading="lazy"></div>
-          </button>
-          <button type="button" class="rv-thumb" aria-label="Show photo 4">
-            <div class="rv-slot"><img src="assets/reviews/end-of-tenancy-4.jpg" alt="Completed end of tenancy clean, photo 4 of 5" loading="lazy"></div>
-          </button>
-          <button type="button" class="rv-thumb" aria-label="Show photo 5">
-            <div class="rv-slot"><img src="assets/reviews/end-of-tenancy-5.jpg" alt="Completed end of tenancy clean, photo 5 of 5" loading="lazy"></div>
-          </button>
-        </div>
-        <p class="rv-caption">Photos from the clean. Tap a thumbnail to view it larger.</p>
+    <div class="review-card reveal">
+      <div class="rv-photos" data-rv-gallery>
+          <button type="button" class="rv-photo" aria-label="View photo 1 of 5 larger"><img src="assets/reviews/end-of-tenancy-1.jpg" alt="Completed end of tenancy clean, photo 1 of 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 2 of 5 larger"><img src="assets/reviews/end-of-tenancy-2.jpg" alt="Completed end of tenancy clean, photo 2 of 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 3 of 5 larger"><img src="assets/reviews/end-of-tenancy-3.jpg" alt="Completed end of tenancy clean, photo 3 of 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 4 of 5 larger"><img src="assets/reviews/end-of-tenancy-4.jpg" alt="Completed end of tenancy clean, photo 4 of 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 5 of 5 larger"><img src="assets/reviews/end-of-tenancy-5.jpg" alt="Completed end of tenancy clean, photo 5 of 5" loading="lazy" decoding="async"></button>
       </div>
-      <div class="rv-card">
+      <p class="rv-hint">Tap a photo to zoom in</p>
+      <div class="rv-body">
+        <span class="rv-mark" aria-hidden="true">“</span>
         <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote class="rv-quote">
           <p>"Absolutely fantastic service! She did an outstanding job with my end-of-tenancy cleaning. The property was left spotless, beautifully clean and looking as good as new. Her attention to detail, professionalism and dedication really impressed me. She went above and beyond to make sure everything was thoroughly cleaned, and I couldn’t be happier with the results.</p>
           <p>If you’re looking for a reliable, hardworking and genuinely excellent end-of-tenancy cleaner in the Croydon area, I would highly recommend her without hesitation. You won’t be disappointed! Thank you so much for the wonderful job!"</p>
         </blockquote>
-        <cite class="rv-cite">Cynthia A. · Google review</cite>
+        <div class="rv-author">
+          <span class="rv-avatar" aria-hidden="true">C</span>
+          <div><span class="rv-name">Cynthia A.</span><span class="rv-source">Google review · End of tenancy clean</span></div>
+        </div>
       </div>
     </div>
   </div>
