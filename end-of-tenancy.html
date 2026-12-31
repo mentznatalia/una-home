@@ -135,6 +135,51 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
 </script>
+<style id="rv-inline-css">
+/* Review card with photo row + zoom viewer */
+.review-card{
+  background:linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
+  color:var(--stone); border-top:3px solid var(--brass);
+  padding:36px 40px 40px; max-width:900px; margin:0 auto;
+  box-shadow:0 18px 50px rgba(19,42,32,0.18);
+}
+.rv-photos{ display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; max-width:600px; }
+.rv-photo{ padding:0; border:2px solid rgba(203,169,109,0.55); background:var(--green-deep); cursor:zoom-in; aspect-ratio:3/4; overflow:hidden; transition:transform .2s ease, border-color .2s ease; }
+.rv-photo img{ width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+.rv-photo:hover, .rv-photo:focus-visible{ transform:translateY(-3px); border-color:var(--brass-light); }
+.rv-hint{ margin:10px 0 0; font-size:12px; letter-spacing:0.04em; color:rgba(241,236,226,0.55); }
+.rv-body{ position:relative; margin-top:26px; padding-top:26px; border-top:1px solid var(--line-on-green); }
+.rv-mark{ position:absolute; right:0; top:10px; font-family:'Fraunces',serif; font-size:120px; line-height:1; color:var(--brass); opacity:0.22; pointer-events:none; }
+.rv-stars{ color:var(--brass-light); letter-spacing:4px; font-size:18px; }
+.rv-quote{ margin:16px 0 0; font-family:'Fraunces',serif; font-style:italic; font-size:clamp(17px,1.9vw,20px); line-height:1.65; color:var(--stone); position:relative; }
+.rv-quote p{ margin:0 0 14px; }
+.rv-author{ display:flex; align-items:center; gap:14px; margin-top:26px; }
+.rv-avatar{ width:44px; height:44px; border-radius:50%; background:var(--brass); color:var(--green-deep); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:20px; font-weight:500; flex-shrink:0; }
+.rv-name{ display:block; font-family:'Fraunces',serif; font-size:19px; color:var(--brass-light); }
+.rv-source{ display:block; margin-top:2px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(241,236,226,0.6); }
+@media (max-width:640px){
+  .review-card{ padding:24px 20px 28px; }
+  .rv-photos{ gap:6px; }
+  .rv-mark{ font-size:90px; }
+}
+
+/* Zoom viewer */
+.lb{ position:fixed; inset:0; z-index:200; background:rgba(19,42,32,0.94); display:flex; align-items:center; justify-content:center; padding:20px; }
+.lb img{ max-width:92vw; max-height:84vh; object-fit:contain; box-shadow:0 10px 50px rgba(0,0,0,0.5); }
+.lb button{ position:absolute; background:rgba(241,236,226,0.12); border:1px solid rgba(241,236,226,0.35); color:var(--stone); width:46px; height:46px; border-radius:50%; font-size:24px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+.lb button:hover, .lb button:focus-visible{ background:var(--brass); color:var(--green-deep); }
+.lb .lb-close{ top:16px; right:16px; }
+.lb .lb-prev{ left:16px; top:50%; transform:translateY(-50%); }
+.lb .lb-next{ right:16px; top:50%; transform:translateY(-50%); }
+.lb .lb-count{ position:absolute; bottom:16px; left:0; right:0; text-align:center; font-size:13px; color:rgba(241,236,226,0.7); }
+@media (max-width:640px){ .lb .lb-prev, .lb .lb-next{ top:auto; bottom:12px; transform:none; } .lb .lb-count{ bottom:26px; } }
+
+.review-card + .review-card{ margin-top:32px; }
+.rv-photo.rv-missing{ display:none; }
+.rv-gallery-empty, .rv-gallery-empty + .rv-hint{ display:none; }
+.rv-gallery-empty ~ .rv-body{ margin-top:0; padding-top:0; border-top:0; }
+
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -274,20 +319,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">In their words</span>
-      <h2>The results, from a recent client.</h2>
+      <h2>The results, from recent clients.</h2>
     </div>
     <!--
-      TO ADD OR CHANGE PHOTOS: every photo is one <button class="rv-photo"> line below.
-      Save the file in assets/reviews/ and change the file name in src="...". Copy a line to add another photo.
-      To reuse this whole block on another page, copy the <section id="review"> and change the text and file names.
+      TO ADD OR CHANGE PHOTOS: each photo is one <button class="rv-photo"> line.
+      Review 1 uses assets/reviews/end-of-tenancy-1.jpg to -5.jpg
+      Review 2 uses assets/reviews/end-of-tenancy-6.jpg to -10.jpg
+      Upload the photos to assets/reviews on GitHub with those names. A photo that is not uploaded yet is simply hidden.
+      Everything this section needs (styling and the zoom viewer) is inside this page file.
     -->
     <div class="review-card reveal">
       <div class="rv-photos" data-rv-gallery>
-          <button type="button" class="rv-photo" aria-label="View photo 1 of 5 larger"><img src="assets/reviews/end-of-tenancy-1.jpg" alt="Completed end of tenancy clean, photo 1 of 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="rv-photo" aria-label="View photo 2 of 5 larger"><img src="assets/reviews/end-of-tenancy-2.jpg" alt="Completed end of tenancy clean, photo 2 of 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="rv-photo" aria-label="View photo 3 of 5 larger"><img src="assets/reviews/end-of-tenancy-3.jpg" alt="Completed end of tenancy clean, photo 3 of 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="rv-photo" aria-label="View photo 4 of 5 larger"><img src="assets/reviews/end-of-tenancy-4.jpg" alt="Completed end of tenancy clean, photo 4 of 5" loading="lazy" decoding="async"></button>
-          <button type="button" class="rv-photo" aria-label="View photo 5 of 5 larger"><img src="assets/reviews/end-of-tenancy-5.jpg" alt="Completed end of tenancy clean, photo 5 of 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 1 of 5 larger"><img src="assets/reviews/end-of-tenancy-1.jpg" alt="Completed end of tenancy clean, photo 1 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 2 of 5 larger"><img src="assets/reviews/end-of-tenancy-2.jpg" alt="Completed end of tenancy clean, photo 2 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 3 of 5 larger"><img src="assets/reviews/end-of-tenancy-3.jpg" alt="Completed end of tenancy clean, photo 3 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 4 of 5 larger"><img src="assets/reviews/end-of-tenancy-4.jpg" alt="Completed end of tenancy clean, photo 4 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 5 of 5 larger"><img src="assets/reviews/end-of-tenancy-5.jpg" alt="Completed end of tenancy clean, photo 5 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
       </div>
       <p class="rv-hint">Tap a photo to zoom in</p>
       <div class="rv-body">
@@ -300,6 +347,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="rv-author">
           <span class="rv-avatar" aria-hidden="true">C</span>
           <div><span class="rv-name">Cynthia A.</span><span class="rv-source">Google review · End of tenancy clean</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="rv-photos" data-rv-gallery>
+          <button type="button" class="rv-photo" aria-label="View photo 1 of 5 larger"><img src="assets/reviews/end-of-tenancy-6.jpg" alt="Completed end of tenancy clean, photo 1 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 2 of 5 larger"><img src="assets/reviews/end-of-tenancy-7.jpg" alt="Completed end of tenancy clean, photo 2 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 3 of 5 larger"><img src="assets/reviews/end-of-tenancy-8.jpg" alt="Completed end of tenancy clean, photo 3 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 4 of 5 larger"><img src="assets/reviews/end-of-tenancy-9.jpg" alt="Completed end of tenancy clean, photo 4 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+          <button type="button" class="rv-photo" aria-label="View photo 5 of 5 larger"><img src="assets/reviews/end-of-tenancy-10.jpg" alt="Completed end of tenancy clean, photo 5 of 5" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('rv-missing');window.rvCheck&&rvCheck()"></button>
+      </div>
+      <p class="rv-hint">Tap a photo to zoom in</p>
+      <div class="rv-body">
+        <span class="rv-mark" aria-hidden="true">“</span>
+        <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="rv-quote">
+          <p>"Una Home Cleaning are life savers! They did our end of tenancy clean in Croydon and the flat was sparkling, it was even cleaner than when we first moved in. Really easy to work with, great price and I would recommend them to anyone."</p>
+        </blockquote>
+        <div class="rv-author">
+          <span class="rv-avatar" aria-hidden="true">E</span>
+          <div><span class="rv-name">Emily F-S.</span><span class="rv-source">Google review · End of tenancy clean</span></div>
         </div>
       </div>
     </div>
@@ -420,7 +488,88 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <script src="assets/nav.js" defer></script>
 <script src="assets/consent.js" defer></script>
-<script src="assets/gallery.js" defer></script>
 
+<script id="rv-inline-js">
+/* Review photo row with a zoom viewer. Click or tap a photo to enlarge; arrows, swipe and Esc work too. */
+(function () {
+  var overlay, imgEl, countEl, items = [], idx = 0, lastFocus = null, startX = 0;
+
+  function build() {
+    overlay = document.createElement('div');
+    overlay.className = 'lb';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Photo viewer');
+    overlay.innerHTML =
+      '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
+      '<button type="button" class="lb-prev" aria-label="Previous photo">&#8249;</button>' +
+      '<img alt="">' +
+      '<button type="button" class="lb-next" aria-label="Next photo">&#8250;</button>' +
+      '<div class="lb-count" aria-live="polite"></div>';
+    imgEl = overlay.querySelector('img');
+    countEl = overlay.querySelector('.lb-count');
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay || e.target.closest('.lb-close')) close();
+      else if (e.target.closest('.lb-prev')) step(-1);
+      else if (e.target.closest('.lb-next')) step(1);
+    });
+    overlay.addEventListener('touchstart', function (e) { startX = e.changedTouches[0].clientX; }, { passive: true });
+    overlay.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  function show() {
+    imgEl.src = items[idx].src;
+    imgEl.alt = items[idx].alt;
+    countEl.textContent = (idx + 1) + ' / ' + items.length;
+    var multi = items.length > 1;
+    overlay.querySelector('.lb-prev').style.display = multi ? '' : 'none';
+    overlay.querySelector('.lb-next').style.display = multi ? '' : 'none';
+  }
+  function step(d) { idx = (idx + d + items.length) % items.length; show(); }
+  function open(list, i) {
+    if (!overlay) build();
+    items = list; idx = i; lastFocus = document.activeElement;
+    show();
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+    overlay.querySelector('.lb-close').focus();
+  }
+  function close() {
+    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!overlay || !overlay.parentNode) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-rv-gallery]').forEach(function (g) {
+      var photos = g.querySelectorAll('.rv-photo');
+      var list = Array.prototype.map.call(photos, function (p) {
+        var im = p.querySelector('img');
+        return { src: im.getAttribute('src'), alt: im.getAttribute('alt') || '' };
+      });
+      photos.forEach(function (p, i) {
+        p.addEventListener('click', function () { open(list, i); });
+      });
+    });
+  });
+})();
+
+/* hide a photo row (and its hint) when none of its photos exist yet */
+window.rvCheck = function () {
+  document.querySelectorAll('[data-rv-gallery]').forEach(function (g) {
+    g.classList.toggle('rv-gallery-empty', !g.querySelector('.rv-photo:not(.rv-missing)'));
+  });
+};
+window.addEventListener('load', window.rvCheck);
+</script>
 </body>
 </html>
